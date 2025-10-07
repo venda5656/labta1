@@ -1,0 +1,21 @@
+A = [35, 95, 16, 33, 28, 76, 27, 10, 5]
+n = len(A)
+comparisons = 0
+assignments = 0
+
+for i in range(n - 1):
+    min_index = i
+    for j in range(i + 1, n):
+        comparisons += 1
+        if A[j] < A[min_index]:
+            min_index = j
+            assignments += 1
+    if min_index != i:
+        A[i], A[min_index] = A[min_index], A[i]
+        assignments += 3
+
+print("Відсортований список:", A)
+print("Кількість порівнянь:", comparisons)
+print("Кількість присвоєнь:", assignments)
+
+print("Загальна кількість базових операцій:", comparisons + assignments)
